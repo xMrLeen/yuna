@@ -1637,19 +1637,24 @@ body::before {
   background-color: rgba(0, 0, 0, 0.28);
 }
 
+/* Tag vorbei: Türli geht nicht mehr auf */
+.door.is-used {
+  cursor: not-allowed;
+}
+
 /* noch zu, aber schon offen zum Aufmachen: kurz anlupfen */
-.door:not(.is-locked):not(.is-open):not(.is-raided):focus-visible .door-front {
+.door:not(.is-locked):not(.is-open):not(.is-raided):not(.is-used):focus-visible .door-front {
   transform: perspective(900px) rotateY(-16deg);
   transform: perspective(600cqw) rotateY(-16deg);
 }
 
 @media (hover: hover) {
-  .door:not(.is-locked):not(.is-open):not(.is-raided):hover .door-front {
+  .door:not(.is-locked):not(.is-open):not(.is-raided):not(.is-used):hover .door-front {
     transform: perspective(900px) rotateY(-16deg);
     transform: perspective(600cqw) rotateY(-16deg);
   }
 
-  .door.is-open:hover .door-front {
+  .door.is-open:not(.is-used):hover .door-front {
     transform: perspective(900px) rotateY(-78deg);
     transform: perspective(600cqw) rotateY(-78deg);
   }
@@ -4049,25 +4054,25 @@ body::after {
       },
       {
         "day": 18,
-        "type": "task",
-        "title": "Es Briefli",
-        "body": "Höt: Mer schriibed üs gägesiitig es chliises Briefli.\n\nNed lang, nur es paar Ziile öber das, wo mer üs söscht vell z sälte säged.\nD Briefli werded zuegmacht ond erscht am Heiligobig ufgmacht. Ned bschiisse!",
+        "type": "text",
+        "title": "Eifach so",
+        "body": "Höt muesch gar nüüt mache, Yuni.\n\nKei Ufgab, kei Plan. Lehn di zrogg, trink en Tee ond gniess de Tag.\n\nDas Türli esch nur do, zum der säge: Ech be stolz uf dech. Ond ech freu mi uf jede Moment met der.",
         "image": "Bilder/tag18.jpg"
       },
       {
         "day": 19,
         "type": "text",
         "title": "No es Gutschii",
-        "body": "GUTSCHII\n\nIizlöse bi: {meinName}\nGültig för: es Zmorge is Bett, met allem, wo du gärn hesch. Kafi inbegriffe, uusschloofe sowieso.\nAblaufdatum: keis.",
+        "body": "GUTSCHII\n\nIizlöse bi: {meinName}\nGültig för: es laaangs Kösssliiiii. So lang, wie du wotsch.\nAblaufdatum: keis. Mehrfach iilösbar.",
         "image": "Bilder/tag19.jpg"
       },
       {
         "day": 20,
-        "type": "memory",
-        "title": "Üsi chliine Rituäl",
-        "body": "Ech liebe di chliine Sache, wo nur mer zwöi händ:\nüsi Insider, üsi Öbernäme, d Art, wie mer üs guet Nacht säged.\n\nHöt: Schriib drü vo üsne chliine Rituäl uf es Zetteli. Ech mache das au.\nMol luege, wie vell devo gliich send.",
+        "type": "text",
+        "title": "Wieso ech dech liebe (Teil 3)",
+        "body": "Ond wiiter goht's, Yuni:\n\n7. Wie du lachsch, bis der d Träne chömed.\n8. Dass du mi au a mine schlächte Täg guet fendsch.\n9. Dass sech met der jede Tag es bitzeli wie Wiehnachte aafühlt.\n\nFortsetzig folgt. Verschproche.",
         "image": "Bilder/tag20.jpg",
-        "tip": "Nenn hier ein, zwei eurer echten Insider."
+        "tip": "Deine echten Gründe 7 bis 9 (Fortsetzung von Türli 5 und 15)."
       },
       {
         "day": 21,
@@ -4078,11 +4083,11 @@ body::after {
       },
       {
         "day": 22,
-        "type": "quote",
-        "title": "S ganze Johr",
-        "body": "„Ech wott Wiehnachte i mim Härz ehre ond probiere, si s ganze Johr dör z bhalte.“\n\nMet der fallt mer das liecht.\nBi der fühlt sech sogar en graue Ziischtig im März es bitzeli noch Wiehnachte aa.",
-        "source": "Charles Dickens, Eine Weihnachtsgeschichte",
-        "image": "Bilder/tag22.jpg"
+        "type": "text",
+        "title": "Es chliises Gständnis",
+        "body": "Es chliises Gständnis, Yuni:\n\nWenn du mer schriibsch, lueg ech zerscht, wie vell Härzli am Schluss stönd.\nOnd wenn's meh als eis send, ben ech de ganz Tag guet gluunt.\n\nJetz weisch es. Bitte usnütze.",
+        "image": "Bilder/tag22.jpg",
+        "tip": "Das Geständnis ist erfunden. Wenn es nicht stimmt, ersetz es durch ein echtes kleines Geständnis."
       },
       {
         "day": 23,
@@ -4115,8 +4120,8 @@ body::after {
       ],
       "loveTitle": "Ech liebe dech.",
       "loveAfter": "Höt, morn ond a jedem Tag, wo no chond.",
-      "photo": "",
-      "photoAlt": "",
+      "photo": "Bilder/tag24.jpg",
+      "photoAlt": "{ihrName} ond {meinName} uf ere Bank vorem Wiehnachtsbaum",
       "photoCaption": "Du & ech",
       "photoCaptionSmall": "Wiehnachte {jahr}",
       "letterTitle": "För dech, {ihrName}",
@@ -5581,7 +5586,7 @@ body::after {
           ? 'Schöni Wiehnachte, ' + NAMES.her + '!'
           : 'Heiligobig! Höt goht s grosse Türli uf.';
       } else {
-        text = 'Schöni Wiehnachte, ' + NAMES.her + '! Alli Türli send offe.';
+        text = 'Schöni Wiehnachte, ' + NAMES.her + '!';
       }
 
       var greet = adventGreeting(today);
@@ -5732,11 +5737,13 @@ body::after {
       var unlocked = isUnlocked(day, now);
       var isOpen = unlocked && !raided && !!opened[day];
       var isToday = sameDay(now, unlockDate(day));
+      var used = unlocked && !raided && isExpired(day, now);
 
       btn.classList.toggle('is-locked', !unlocked && !raided);
       btn.classList.toggle('is-open', isOpen);
+      btn.classList.toggle('is-used', used);
       btn.classList.toggle('is-today', isToday && !isOpen && !raided);
-      if (unlocked && !raided) btn.removeAttribute('aria-disabled');
+      if (unlocked && !raided && !used) btn.removeAttribute('aria-disabled');
       else btn.setAttribute('aria-disabled', 'true');
 
       if (raided) {
@@ -5758,6 +5765,7 @@ body::after {
       var label = 'Türli ' + day;
       if (!unlocked) label += ', goht am ' + formatDate(day) + ' uf';
       else if (day === 24) label += isOpen ? ', zur Öberraschig' : ', di grossi Öberraschig ufmache';
+      else if (used) label += isOpen ? ': ' + titleFor(day) + ', de Tag esch verbii' : ', de Tag esch verbii';
       else if (isOpen) label += ': ' + titleFor(day) + ', nomol aaluege';
       else label += isToday ? ', höt neu, jetz ufmache' : ', ufmache';
       btn.setAttribute('aria-label', label);
@@ -5794,6 +5802,10 @@ body::after {
       }
       if (!isUnlocked(day, now)) {
         lockedFeedback(btn, day, now);
+        return;
+      }
+      if (isExpired(day, now)) {
+        usedFeedback(btn, day);
         return;
       }
       if (busy) return;
@@ -5835,6 +5847,27 @@ body::after {
         (k === 1 ? ' goht morn uf, am ' + formatDate(day) + '.' : ' goht erscht am ' + formatDate(day) + ' uf.');
       if (k > 1) msg += ' No ' + k + ' Täg.';
       showToast(msg);
+    }
+
+    // Jedes Türli (1 bis 23) geht nur an seinem eigenen Tag auf (an dem Tag
+    // beliebig oft). Ab dem nächsten Tag ist es zu, ob geöffnet oder nicht.
+    // Das Finale (24) bleibt offen, und im Testmodus (unlockAll / Admin)
+    // gilt die Sperre nicht.
+    function isExpired(day, now) {
+      return !UNLOCK_ALL && day !== 24 && startOfDay(now) > unlockDate(day);
+    }
+
+    function usedFeedback(btn, day) {
+      btn.classList.remove('is-shaking');
+      void btn.offsetWidth;
+      btn.classList.add('is-shaking');
+      clearTimeout(btn._shakeTimer);
+      btn._shakeTimer = setTimeout(function () { btn.classList.remove('is-shaking'); }, 600);
+
+      var msg = typeof CFG.geoeffnetText === 'string' && CFG.geoeffnetText.trim()
+        ? CFG.geoeffnetText
+        : 'De ' + formatDate(day) + ' esch verbii, {ihrName}. Jedes Türli goht nur a sim eigene Tag uf.';
+      showToast(TEXT.fill(msg.replace(/\{tag\}/g, String(day))));
     }
 
     function raidedFeedback(btn, day) {
